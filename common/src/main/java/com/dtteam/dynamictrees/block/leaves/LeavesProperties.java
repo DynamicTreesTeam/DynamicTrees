@@ -26,6 +26,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -41,6 +42,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -681,7 +683,10 @@ public class LeavesProperties extends RegistryEntry<LeavesProperties> implements
             if (code.startsWith("@")) {
                 code = code.substring(1);
                 if ("biome".equals(code)) { // Built in code since we need access to super.
-                    this.colorMultiplier = (state, level, pos, t) -> ((LevelAccessor) level).getBiome(pos).value().getFoliageColor();
+                    this.colorMultiplier = (state, level, pos, t) -> level != null && pos != null
+                            ? BiomeColors.getAverageFoliageColor(level, pos)
+                            : FoliageColor.getDefaultColor();
+
                     return;
                 }
 
